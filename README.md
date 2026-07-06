@@ -1,36 +1,64 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AURELLE — Crafted for Timeless Living
 
-## Getting Started
+A luxury e-commerce concept site built as a frontend portfolio showcase.
+AURELLE is a **fictional** luxury house (leather goods, accessories, fragrance
+and watches) — every product, story and review is original fiction.
 
-First, run the development server:
+## Highlights
+
+- **Signature 3D showcase** — `/watches` features a scroll-driven watch
+  assembly: eight components float exploded in space and assemble into the
+  finished watch as you scroll, built procedurally with React Three Fiber
+  (no downloaded models).
+- **Cinematic motion system** — preloader, Lenis smooth scroll, GSAP
+  ScrollTrigger reveals (word stagger, clip-path image wipes, parallax),
+  magnetic buttons, custom cursor, drag carousel.
+- **Complete e-commerce flow** — collections → categories (filter/sort/quick
+  view) → product detail (gallery, sticky purchase panel, accordions, related
+  and recently-viewed) → cart and wishlist persisted in localStorage.
+- **Fully static** — Next.js App Router static export; deploys to any CDN.
+
+## Stack
+
+Next.js 16 (App Router, static export) · React 19 · TypeScript · Tailwind CSS v4
+· GSAP + ScrollTrigger · Lenis · Framer Motion · Three.js + React Three Fiber + drei
+· lucide-react
+
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Build & deploy
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build   # outputs static site to ./out
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The `netlify.toml` is preconfigured (`publish = "out"`).
 
-## Learn More
+## Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+  app/          # routes (home, collections, shop, product, watches, journal, …)
+  components/
+    layout/     # navbar, footer, preloader, cursor
+    providers/  # Lenis smooth scroll
+    product/    # cards, grid, quick view
+    sections/   # per-page client sections
+    three/      # the 3D watch experience
+    ui/         # motion primitives (reveals, magnetic button)
+  data/         # mock catalog, journal, testimonials (CMS-replaceable)
+  lib/          # cart/wishlist store
+  types/
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Notes
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Imagery is hot-linked from Unsplash under their license; swap for owned
+  assets in production.
+- Tip: append `#demo` to `/watches` to run the assembly animation without
+  scrolling.
